@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/home/Hero.astro';
+import Features from '@/components/sections/home/Features.astro';
+import Process from '@/components/sections/home/Process.astro';
+import Funfact from '@/components/sections/home/Funfact.astro';
+import Testimonials from '@/components/sections/home/Testimonials.astro';
+import Integrations from '@/components/sections/home/Integrations.astro';
+import CtaSection from '@/components/sections/shared/CtaSection.astro';
+import site from '@/config/site.json';
+---
+
+<BaseLayout page="index" title={`${site.title} - Astro Theme for Sales & SaaS Teams`} rawTitle>
+  <Hero />
+  <Features />
+  <Process />
+  <Funfact />
+  <Testimonials />
+  <Integrations />
+  <CtaSection />
+</BaseLayout>

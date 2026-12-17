@@ -1,0 +1,83 @@
+---
+// Optional form backend (Formspree, Basin, your own API...). Empty = demo mode.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+---
+
+<section class="hero-section">
+  <div class="section-gap inner-page">
+    <div class="w-layout-blockcontainer container-default w-container">
+      <div class="hero-content-block contact">
+        <div class="hero-text-block contact">
+          <div class="section-subtitle-block">
+            <div class="subtitle-pointer"></div>
+            <div class="section-subtitle-text">Contact Us</div>
+          </div>
+          <h1 data-w-id="a78cc4f0-3254-5109-6c28-5d98981e1014" style="opacity:0;filter:blur(30px);-webkit-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="page-intro-text dt-left">We’d love to <span class="page-intro-highlight-text"><em>hear from you</em></span></h1>
+        </div>
+        <div data-w-id="1e7fc69f-87b6-30ff-9e83-fa936232a5f2" style="opacity:0;filter:blur(30px);-webkit-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="contact-form-block">
+          <div class="contact-form w-form">
+            <form id="email-form" name="email-form" data-name="Email Form" method="post" action={endpoint || undefined} data-endpoint={endpoint} class="contact-form-inner-block">
+              <div class="contact-form-content-block">
+                <div class="form-field-block"><label for="name" class="form-field-label">Your Name</label><input class="form-text-field w-input" maxlength="256" name="name" data-name="Name" placeholder="Your full name" type="text" id="name" required=""></div>
+                <div class="form-field-block"><label for="email" class="form-field-label">Your Email</label><input class="form-text-field w-input" maxlength="256" name="email" data-name="email" placeholder="Write your email" type="email" id="email" required=""></div>
+                <div class="form-field-block"><label for="phone-number" class="form-field-label">Your phone</label><input class="form-text-field w-input" maxlength="256" name="phone-number" data-name="phone number" placeholder="Your phone number" type="tel" id="phone-number" required=""></div>
+                <div class="form-field-block"><label for="field" class="form-field-label">Message</label><textarea placeholder="Example Text" maxlength="5000" id="field" name="field" data-name="Field" class="form-text-field lg w-input"></textarea></div>
+              </div>
+              <div class="form-button-block"><input type="submit" data-wait="Please wait..." class="form-button sm w-button" value="Send Message"></div>
+            </form>
+            <div class="success-message w-form-done" tabindex="-1" role="status">
+              <div>Thank you! Your submission has been received!</div>
+            </div>
+            <div class="error-message w-form-fail" tabindex="-1" role="alert">
+              <div>Oops! Something went wrong while submitting the form.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-lighting-bg-block"><img src="/images/Breadcrumb-Hero-BG.svg" loading="lazy" alt="Breadcrumb BG Image" class="hero-lighting-bg-image"></div>
+</section>
+
+<script>
+  // Replaces the export's hosted form handler (it only worked on the original host),
+  // keeping the template's own success and error messages.
+  const form = document.querySelector<HTMLFormElement>('#email-form');
+  const wrapper = form?.closest<HTMLElement>('.w-form');
+  const done = wrapper?.querySelector<HTMLElement>(':scope > .w-form-done');
+  const fail = wrapper?.querySelector<HTMLElement>(':scope > .w-form-fail');
+  const button = form?.querySelector<HTMLInputElement>('input[type="submit"]');
+
+  form?.addEventListener('submit', async (event) => {
+    // Keep the interactions script's delegated form handler from also running.
+    event.preventDefault();
+    event.stopPropagation();
+
+    const label = button?.value ?? '';
+    if (button) {
+      button.disabled = true;
+      button.value = button.dataset.wait || label;
+    }
+
+    const endpoint = form.dataset.endpoint;
+    let success = true;
+    if (endpoint) {
+      try {
+        const response = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        success = response.ok;
+      } catch {
+        success = false;
+      }
+    }
+
+    if (button) {
+      button.disabled = false;
+      button.value = label;
+    }
+    if (success) form.reset();
+    form.style.display = success ? 'none' : '';
+    if (done) done.style.display = success ? 'block' : 'none';
+    if (fail) fail.style.display = success ? 'none' : 'block';
+    (success ? done : fail)?.focus();
+  });
+</script>

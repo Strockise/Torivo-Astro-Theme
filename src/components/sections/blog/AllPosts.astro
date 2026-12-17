@@ -1,0 +1,27 @@
+---
+import BlogGrid from '@/components/blog/BlogGrid.astro';
+import { getRegularPosts, toCards } from '@/lib/blog';
+
+const posts = await toCards(await getRegularPosts());
+---
+
+<section class="blog-section">
+  <div class="section-gap bottom">
+    <div class="w-layout-blockcontainer container-default w-container">
+      <div class="blog-content-wrapper">
+        <div class="section-heading-block">
+          <div class="section-title-block">
+            <div class="section-subtitle-block">
+              <div class="subtitle-pointer"></div>
+              <div class="section-subtitle-text">All blog</div>
+            </div>
+            <h2 class="section-title">Our all <span class="title-highlight-text">blogs</span></h2>
+          </div>
+        </div>
+        <div class="blog-content-block">
+          <BlogGrid posts={posts} wId="3ab773e8-c237-7518-bf1f-fa11dcde4f82" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

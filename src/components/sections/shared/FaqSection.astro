@@ -1,0 +1,53 @@
+---
+import faq from '@/data/faq.json';
+
+interface Props {
+  /** "default" (About, Home Two) or "compact" (Pricing page, tighter spacing). */
+  variant?: 'default' | 'compact';
+}
+
+const { variant = 'default' } = Astro.props;
+const compact = variant === 'compact';
+const variantClass = 'w-variant-c55f40e0-02fd-e1f8-978d-ac6cb4f0df62';
+const chevron = `<svg width="16" height="9" viewBox="0 0 16 9" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 1L6.72387 6.72387C7.16827 7.16827 7.39053 7.39053 7.66667 7.39053C7.9428 7.39053 8.16507 7.16827 8.60947 6.72387L14.3333 1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+---
+
+<section class="faq-section">
+  <div class:list={['section-gap', { [variantClass]: compact }]}>
+    <div class="w-layout-blockcontainer container-default w-container">
+      <div class="faq-wrapper">
+        <div class="section-heading-block">
+          <div class:list={['section-title-block max-w-610', { [variantClass]: compact }]}>
+            <div class="section-subtitle-block">
+              <div class="subtitle-pointer"></div>
+              <div class="section-subtitle-text">FAQ</div>
+            </div>
+            <h2 class="section-title">Frequently asked <span class="title-highlight-text">questions</span></h2>
+          </div>
+        </div>
+        <div class="faq-content-block">
+          <div class="faq-item-block">
+            {
+              faq.map((item) => (
+                <div data-w-id={item.id} class="faq-single-item-block">
+                  <div data-delay="0" data-hover="false" class="faq-single-item w-dropdown">
+                    <div class="faq-toggle w-dropdown-toggle">
+                      <div class="faq-title">{item.question}</div>
+                      <div class="faq-icon-block">
+                        <div class="faq-icon w-embed" set:html={chevron} />
+                      </div>
+                    </div>
+                    <nav class="faq-summary-block w-dropdown-list">
+                      <p class="faq-item-summary">{item.answer}</p>
+                    </nav>
+                  </div>
+                  <div class="faq-gradient" />
+                </div>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

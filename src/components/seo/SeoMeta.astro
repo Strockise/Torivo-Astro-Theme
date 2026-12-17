@@ -1,0 +1,40 @@
+---
+import site from '@/config/site.json';
+
+export interface Props {
+  /** Page title. The home page passes the full title; other pages get " - Torivo Astro Theme" appended. */
+  title: string;
+  description?: string;
+  /** Absolute URL or site-relative path of the social sharing image. */
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  noindex?: boolean;
+  /** Use `title` as-is, without the site suffix. */
+  rawTitle?: boolean;
+}
+
+const { title, description = site.description, image = site.ogImage, imageAlt = site.title, type = 'website', publishedTime, noindex = false, rawTitle = false } = Astro.props;
+
+const fullTitle = rawTitle ? title : `${title} - ${site.titleSuffix}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const imageUrl = new URL(image, Astro.site ?? Astro.url).href;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.title} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={imageAlt} />
+{publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />

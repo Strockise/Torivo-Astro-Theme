@@ -1,0 +1,26 @@
+---
+import FeaturedBlogCard from '@/components/blog/FeaturedBlogCard.astro';
+import { getFeaturedPost, toCard } from '@/lib/blog';
+import { REVEAL_STYLE } from '@/lib/utils';
+
+const featured = await getFeaturedPost();
+const post = featured ? await toCard(featured) : undefined;
+---
+
+<section class="hero-section">
+  <div class="section-gap blog">
+    <div class="w-layout-blockcontainer container-default w-container">
+      <div class="hero-content-block about">
+        <div class="hero-text-block blog">
+          <div class="section-subtitle-block">
+            <div class="subtitle-pointer"></div>
+            <div class="section-subtitle-text">Our Blog</div>
+          </div>
+          <h1 data-w-id="6513ccd8-9ec5-1fdd-75ae-2ee4a0a3b2b3" style={REVEAL_STYLE} class="page-intro-text">Sales insights. growth <span class="page-intro-highlight-text">strategies. saas tips</span></h1>
+        </div>
+        <FeaturedBlogCard post={post} />
+      </div>
+    </div>
+  </div>
+  <div class="hero-lighting-bg-block"><img src="/images/Breadcrumb-Hero-BG.svg" loading="lazy" alt="" class="hero-lighting-bg-image" /></div>
+</section>

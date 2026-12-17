@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/home-two/Hero.astro';
+import Features from '@/components/sections/home-two/Features.astro';
+import Funfact from '@/components/sections/home-two/Funfact.astro';
+import Process from '@/components/sections/home-two/Process.astro';
+import Pricing from '@/components/sections/home-two/Pricing.astro';
+import FaqSection from '@/components/sections/shared/FaqSection.astro';
+import CtaSection from '@/components/sections/shared/CtaSection.astro';
+---
+
+<BaseLayout page="home-two" title="Home Two" description="Manage leads, track deals and grow revenue from one smart sales dashboard. An alternative home page layout for the Torivo Astro theme.">
+  <Hero />
+  <Features />
+  <Funfact />
+  <Process />
+  <Pricing />
+  <FaqSection />
+  <CtaSection />
+</BaseLayout>

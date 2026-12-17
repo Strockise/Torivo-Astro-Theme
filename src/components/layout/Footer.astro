@@ -1,0 +1,55 @@
+---
+import site from '@/config/site.json';
+import SocialIcon from '@/components/ui/SocialIcon.astro';
+import { isCurrent } from '@/lib/utils';
+
+const pathname = Astro.url.pathname;
+const current = (url: string) => isCurrent(url, pathname);
+const year = new Date().getFullYear();
+---
+
+<section class="footer-section">
+  <div class="w-layout-blockcontainer container-default w-container">
+    <div class="footer-wrapper">
+      <div class="footer-content-block">
+        <div class="footer-leftside">
+          <a href="/" aria-current={current('/') ? 'page' : undefined} class:list={['footer-logo-block w-inline-block', { 'w--current': current('/') }]}>
+            <img loading="lazy" src="/images/Footer-Logo-1.svg" alt={`${site.title} logo`} class="footer-logo" />
+          </a>
+          <div class="social-media-block">
+            <div id="w-node-_5c6931bb-966b-26f4-4ef9-d2068a33db20-8a33db18" class="social-title-block">
+              <p class="social-title">{site.social.title}</p>
+            </div>
+            {
+              site.social.links.map((link) => (
+                <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.name} class="social-icon-block w-inline-block">
+                  <div class="social-icon w-embed">
+                    <SocialIcon name={link.icon} />
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+        <div class="footer-link-block">
+          {
+            site.footer.columns.map((column) => (
+              <div class="footer-link-column">
+                {column.map((link) => (
+                  <a href={link.url} aria-current={current(link.url) ? 'page' : undefined} class:list={['footer-link', { 'w--current': current(link.url) }]}>
+                    {link.name}
+                  </a>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="footer-bottom-block">
+        <p class="footer-bottom-text">© {year} <a href="/" class="footer-bottom-link">{site.title}</a>. All rights reserved.</p>
+        <p class="footer-bottom-text">Powered by <a href={site.footer.credits.url} target="_blank" rel="noopener noreferrer" class="footer-bottom-link">{site.footer.credits.name}</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-glow-block"><img src="/images/Footer-Glow.svg" loading="lazy" alt="" class="footer-glow" /></div>
+</section>

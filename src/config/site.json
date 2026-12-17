@@ -1,0 +1,178 @@
+{
+  "title": "Torivo",
+  "titleSuffix": "Torivo Astro Theme",
+  "description": "Torivo is a modern, sleek Astro theme for sales teams and SaaS businesses who want to streamline their workflow, manage leads and deals efficiently, and drive growth with data-driven insights.",
+  "ogImage": "/images/open-graph-image.png",
+  "lang": "en",
+  "contact": {
+    "phone": "+0123 456 7890",
+    "phoneHref": "tel:+01234567890",
+    "email": "hello@example.com",
+    "location": "New York, NY"
+  },
+  "navigation": [
+    {
+      "name": "Home",
+      "dropdown": {
+        "id": "bba84da4-3aec-98d4-b102-c401f2ec8812",
+        "toggleId": "bba84da4-3aec-98d4-b102-c401f2ec8813",
+        "size": "sm",
+        "columns": [
+          {
+            "groups": [
+              {
+                "links": [
+                  {
+                    "name": "Home One",
+                    "url": "/"
+                  },
+                  {
+                    "name": "Home Two",
+                    "url": "/home-two"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "About",
+      "url": "/about",
+      "id": "23359a05-6f3b-e196-26db-608f78243d1a"
+    },
+    {
+      "name": "Blog",
+      "url": "/blog",
+      "id": "23359a05-6f3b-e196-26db-608f78243d1e"
+    },
+    {
+      "name": "Pages",
+      "dropdown": {
+        "id": "23359a05-6f3b-e196-26db-608f78243d22",
+        "toggleId": "23359a05-6f3b-e196-26db-608f78243d23",
+        "size": "lg",
+        "columns": [
+          {
+            "groups": [
+              {
+                "title": "Pages",
+                "links": [
+                  {
+                    "name": "Pricings",
+                    "url": "/pricing"
+                  },
+                  {
+                    "name": "Contact ",
+                    "url": "/contact"
+                  }
+                ]
+              },
+              {
+                "title": "Utility pages",
+                "links": [
+                  {
+                    "name": "404 Page",
+                    "url": "/404"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "groups": [
+              {
+                "title": "CMS pages",
+                "links": [
+                  {
+                    "name": "Blog Details",
+                    "url": "/blog-post/how-to-build-a-sales-process-that-scales"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Contact",
+      "url": "/contact",
+      "id": "23359a05-6f3b-e196-26db-608f78243d58"
+    }
+  ],
+  "headerButton": {
+    "name": "Get Started Now",
+    "url": "/contact"
+  },
+  "footer": {
+    "columns": [
+      [
+        {
+          "name": "Home One",
+          "url": "/"
+        },
+        {
+          "name": "Home Two",
+          "url": "/home-two"
+        },
+        {
+          "name": "About",
+          "url": "/about"
+        },
+        {
+          "name": "Pricing",
+          "url": "/pricing"
+        }
+      ],
+      [
+        {
+          "name": "Contact",
+          "url": "/contact"
+        },
+        {
+          "name": "Blog",
+          "url": "/blog"
+        },
+        {
+          "name": "Blog Details",
+          "url": "/blog-post/how-to-build-a-sales-process-that-scales"
+        },
+        {
+          "name": "404 Page",
+          "url": "/404"
+        }
+      ]
+    ],
+    "credits": {
+      "name": "Astro",
+      "url": "https://astro.build"
+    }
+  },
+  "social": {
+    "title": "Social media",
+    "links": [
+      {
+        "name": "X",
+        "icon": "x",
+        "url": "https://x.com"
+      },
+      {
+        "name": "Facebook",
+        "icon": "facebook",
+        "url": "https://facebook.com"
+      },
+      {
+        "name": "Instagram",
+        "icon": "instagram",
+        "url": "https://instagram.com"
+      },
+      {
+        "name": "LinkedIn",
+        "icon": "linkedin",
+        "url": "https://linkedin.com"
+      }
+    ]
+  }
+}

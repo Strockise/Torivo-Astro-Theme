@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout page="404" title="Page Not Found" description="The page you are looking for might have been moved, deleted, or never existed." noindex bare>
+  <div class="utility-page-content _404">
+    <div class="_404-text-block">
+      <div class="_404-text" aria-hidden="true">404</div>
+    </div>
+    <div class="_404-content-block">
+      <h1 class="utility-page-title">Oops! Page not found</h1>
+      <div class="utility-page-summary">Oops! It seems like you&#x27;ve ventured into uncharted territory. The page you&#x27;re looking for might have been moved, deleted, or never existed. Don&#x27;t worry; let&#x27;s get you back on track.</div>
+    </div>
+    <div class="_404-button-block">
+      <a href="/" class="primary-button w-inline-block">
+        <div class="button-border-block sm"></div>
+        <div class="button-text-block-bg white">
+          <div class="button-text-block nav">
+            <div class="button-text">Back To Home</div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+  <div class="hero-lighting-bg-block"><img src="/images/Breadcrumb-Hero-BG.svg" loading="lazy" alt="" class="hero-lighting-bg-image" /></div>
+</BaseLayout>

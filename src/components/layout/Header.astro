@@ -1,0 +1,86 @@
+---
+import site from '@/config/site.json';
+import { isCurrent } from '@/lib/utils';
+
+const pathname = Astro.url.pathname;
+const current = (url: string) => isCurrent(url, pathname);
+const chevron = `<svg xmlns="http://www.w3.org/2000/svg" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M9.5 0.749083L5.53032 4.71875C5.28035 4.96875 5.15532 5.09375 5 5.09375C4.84467 5.09375 4.71965 4.96875 4.46967 4.71875L0.5 0.749082" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg>`;
+---
+
+<header data-w-id="23359a05-6f3b-e196-26db-608f78243d0a" class="header">
+  <div class="w-layout-blockcontainer container-default w-container">
+    <div data-animation="default" data-collapse="medium" data-duration="400" data-easing="ease" data-easing2="ease" role="banner" class="navbar-container w-nav">
+      <div class="navbar-wrapper">
+        <a href="/" aria-current={current('/') ? 'page' : undefined} class:list={['navbar-brand w-nav-brand', { 'w--current': current('/') }]}>
+          <img loading="lazy" src="/images/Nav-Logo-1.svg" alt={`${site.title} logo`} class="nav-logo" />
+        </a>
+        <nav role="navigation" class="nav-menu-wrapper w-nav-menu">
+          <ul role="list" class="nav-menu w-list-unstyled">
+            {
+              site.navigation.map((item) => (
+                <li class="nav-menu-list">
+                  {item.dropdown ? (
+                    <div data-delay="600" data-hover="false" data-w-id={item.dropdown.id} class="nav-dropdown w-dropdown">
+                      <div data-w-id={item.dropdown.toggleId} class="nav-dropdown-toggle w-dropdown-toggle">
+                        <div>{item.name}</div>
+                        <div class="nav-dropdown-icon w-embed" set:html={chevron} />
+                      </div>
+                      <nav class:list={['nav-dropdown-list w-dropdown-list', { sm: item.dropdown.size === 'sm' }]}>
+                        <div class:list={['nav-dropdown-flex', { lg: item.dropdown.size === 'lg' }]}>
+                          {item.dropdown.columns.map((column) => (
+                            <div class:list={['nav-dropdown-column', { sm: item.dropdown.size === 'sm' }]}>
+                              {column.groups.map((group, index) => (
+                                <>
+                                  {'title' in group && group.title && <div class:list={['nav-heading', { 'margin-top': index > 0 }]}>{group.title}</div>}
+                                  {group.links.map((link) => (
+                                    <a href={link.url} aria-current={current(link.url) ? 'page' : undefined} class:list={['nav-dropdown-link-block w-inline-block', { 'w--current': current(link.url) }]}>
+                                      <div class="nav-dropdown-shape" />
+                                      <div class="nav-dropdown-link-text">{link.name}</div>
+                                    </a>
+                                  ))}
+                                </>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      </nav>
+                    </div>
+                  ) : (
+                    <div data-w-id={item.id} class="nav-menu-link-wrapper">
+                      <a href={item.url} aria-current={current(item.url!) ? 'page' : undefined} class:list={['nav-menu-link', { 'w--current': current(item.url!) }]}>
+                        {item.name}
+                      </a>
+                    </div>
+                  )}
+                </li>
+              ))
+            }
+          </ul>
+          <div class="nav-button-block mobile">
+            <a href={site.headerButton.url} class="primary-button w-inline-block">
+              <div class="button-border-block"></div>
+              <div class="button-text-block-bg">
+                <div class="button-text-block">
+                  <div class="button-text">{site.headerButton.name}</div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </nav>
+        <div class="nav-button-block">
+          <a href={site.headerButton.url} aria-current={current(site.headerButton.url) ? 'page' : undefined} class:list={['primary-button w-inline-block', { 'w--current': current(site.headerButton.url) }]}>
+            <div class="button-border-block nav"></div>
+            <div class="button-text-block-bg white">
+              <div class="button-text-block nav">
+                <div class="button-text">{site.headerButton.name}</div>
+              </div>
+            </div>
+          </a>
+        </div>
+        <div class="menu-button w-nav-button" aria-label="Open menu">
+          <div class="w-icon-nav-menu"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>

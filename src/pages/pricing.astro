@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/pricing/Hero.astro';
+import FaqSection from '@/components/sections/shared/FaqSection.astro';
+import CtaSection from '@/components/sections/shared/CtaSection.astro';
+---
+
+<BaseLayout page="pricing" title="Pricing" description="Simple, transparent pricing for every sales team. Compare monthly and yearly plans and pick the one that fits your growth.">
+  <Hero />
+  <FaqSection variant="compact" />
+  <CtaSection />
+</BaseLayout>

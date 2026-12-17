@@ -1,0 +1,48 @@
+---
+import type { BlogCardData } from '@/lib/blog';
+import { REVEAL_STYLE } from '@/lib/utils';
+
+interface Props {
+  posts: BlogCardData[];
+  /** Interaction ID of the card's scroll-in animation (differs per page). */
+  wId: string;
+  /** Alt text fallback used by the original list ("" on the post page's related list). */
+  decorative?: boolean;
+}
+
+const { posts, wId, decorative = false } = Astro.props;
+---
+
+<div class="blog-collection-list-block w-dyn-list">
+  {
+    posts.length > 0 ? (
+      <div role="list" class="blog-collection-item-list w-dyn-items">
+        {posts.map((post) => (
+          <div role="listitem" class="blog-collection-item w-dyn-item">
+            <div data-w-id={wId} style={REVEAL_STYLE} class="blog-item-wrap">
+              <a aria-label={post.title} href={post.url} class="blog-item-thumbnail-wrap w-inline-block" tabindex="-1">
+                {post.thumbnail && (
+                  <img src={post.thumbnail.src} loading="lazy" decoding="async" alt={decorative ? '' : post.thumbnail.alt} class="blog-thumbnail" />
+                )}
+              </a>
+              <div class="blog-item-content-wrap">
+                <a href={post.url} class="blog-item-title-wrap w-inline-block">
+                  <h3 class="blog-item-title">{post.title}</h3>
+                </a>
+                <div class="blog-item-info-wrap">
+                  <div class="blog-item-info-text">{post.authorName}</div>
+                  <div class="blog-item-info-dot" />
+                  <div class="blog-item-info-text">{post.date}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="w-dyn-empty">
+        <div>No items found.</div>
+      </div>
+    )
+  }
+</div>

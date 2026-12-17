@@ -1,0 +1,36 @@
+---
+import BlogStack from '@/components/blog/BlogStack.astro';
+import { getPosts, toCards } from '@/lib/blog';
+import { REVEAL_STYLE } from '@/lib/utils';
+
+const posts = await toCards((await getPosts()).slice(0, 3));
+---
+
+<section class="blog-section">
+  <div class="w-layout-blockcontainer container-default w-container">
+    <div class="blog-wrapper">
+      <div class="blog-heading-block sticky">
+        <div class="section-title-block left max-w-421">
+          <div class="section-subtitle-block features">
+            <div class="subtitle-pointer"></div>
+            <div class="section-subtitle-text">Our Blog</div>
+          </div>
+          <h2 class="section-title dt-left">Insights that drive <span class="title-highlight-text">smarter decisions</span></h2>
+        </div>
+        <div data-w-id="ca868ce9-1f09-ad25-e07d-54d3348a2074" style={REVEAL_STYLE} class="section-button-block top-64px-gap">
+          <a href="/contact" class="primary-button w-inline-block">
+            <div class="button-border-block"></div>
+            <div class="button-text-block-bg">
+              <div class="button-text-block">
+                <div class="button-text">Get Started Now</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="blog-content-block">
+        <BlogStack posts={posts} />
+      </div>
+    </div>
+  </div>
+</section>

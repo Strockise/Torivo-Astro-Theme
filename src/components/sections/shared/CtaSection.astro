@@ -1,0 +1,30 @@
+---
+import { isCurrent } from '@/lib/utils';
+
+const url = '/contact';
+const current = isCurrent(url, Astro.url.pathname);
+---
+
+<section class="cta-section">
+  <div class="section-gap cta">
+    <div class="w-layout-blockcontainer container-default w-container">
+      <div class="cta-wrapper">
+        <div class="cta-text-block">
+          <h2 class="section-title">Ready to take control of <span class="title-highlight-text">your sales</span></h2>
+          <p class="section-summary">Start managing leads, closing deals, and scaling your sales process all from one smart dashboard.</p>
+        </div>
+        <div data-w-id="9944f213-5031-18bb-2d11-735d6650c5fc" class="cta-button-block">
+          <a href={url} aria-current={current ? 'page' : undefined} class:list={['primary-button w-inline-block', { 'w--current': current }]}>
+            <div class="button-border-block"></div>
+            <div class="button-text-block-bg white">
+              <div class="button-text-block">
+                <div class="button-text">Get Started for Free</div>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cta-bg-block"><img src="/images/CTA-BG-Image.svg" loading="lazy" alt="" class="cta-bg-image" /></div>
+</section>

@@ -1,0 +1,9 @@
+/*
+ * Small additions for the Astro version. They keep the original look while fixing
+ * markup issues (e.g. heading levels), so the original stylesheets stay untouched.
+ */
+
+/* The 404 title is an <h1> here (one h1 per page) but keeps the original <h2> size. */
+h1.utility-page-title {
+  font-size: var(--font--heading-2);
+}

@@ -1,0 +1,43 @@
+---
+import type { BlogCardData } from '@/lib/blog';
+import { REVEAL_STYLE, RESET_TRANSFORM_STYLE } from '@/lib/utils';
+
+interface Props {
+  posts: BlogCardData[];
+}
+
+const { posts } = Astro.props;
+---
+
+<!-- Vertical post list used on the About page. -->
+<div class="blog-collection-list-block w-dyn-list">
+  {
+    posts.length > 0 ? (
+      <div role="list" class="blog-collection-list w-dyn-items">
+        {posts.map((post) => (
+          <div role="listitem" class="blog-collection-item w-dyn-item">
+            <div data-w-id="dc755bc5-4f67-6c5b-f84b-b3fae876dcb2" style={REVEAL_STYLE} class="blog-item-block">
+              <a href={post.url} aria-label={post.title} class="blog-item-thumbnail-block w-inline-block" tabindex="-1">
+                {post.thumbnail && (
+                  <img src={post.thumbnail.src} loading="lazy" decoding="async" style={RESET_TRANSFORM_STYLE} alt={post.thumbnail.alt} class="blog-item-thumbnail" />
+                )}
+              </a>
+              <div class="blog-item-content-block">
+                <p class="blog-date">{post.date}</p>
+                <a href={post.url} class="blog-item-title-block w-inline-block">
+                  <h3 class="blog-item-title">{post.title}</h3>
+                </a>
+                <p class="blog-author">{post.authorName}</p>
+              </div>
+              <div style="opacity:0" class="bg-gradient-glow" />
+            </div>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <div class="w-dyn-empty">
+        <div>No items found.</div>
+      </div>
+    )
+  }
+</div>

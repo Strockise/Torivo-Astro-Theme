@@ -1,0 +1,88 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import BlogGrid from '@/components/blog/BlogGrid.astro';
+import CtaSection from '@/components/sections/shared/CtaSection.astro';
+import { getAuthorName, getPosts, getRelatedPosts, toCards, type BlogPost } from '@/lib/blog';
+import { formatDate, REVEAL_STYLE, RISE_STYLE } from '@/lib/utils';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const authorName = await getAuthorName(post);
+const related = await toCards(await getRelatedPosts(post));
+const { title, excerpt, mainImage, publishedDate, readingTime } = post.data;
+---
+
+<BaseLayout page="detail_blog-post" title={title} description={excerpt || undefined} image={mainImage?.src} imageAlt={mainImage?.alt} type="article" publishedTime={publishedDate}>
+  <section class="hero-section">
+    <div class="section-gap blog-details">
+      <div class="w-layout-blockcontainer container-default w-container">
+        <div class="hero-content-block blog-details">
+          <div class="hero-text-block blog-details">
+            <h1 data-w-id="8faad922-a709-5439-4bc4-054268b2dade" style={REVEAL_STYLE} class="page-intro-text left">{title}</h1>
+          </div>
+          <div class="hero-image-block blog-details">
+            {mainImage && <img src={mainImage.src} loading="eager" decoding="async" style={RISE_STYLE} data-w-id="9a851d87-dc25-a24a-b632-4312954d76dd" alt={mainImage.alt} class="blog-main-image" />}
+            <div data-w-id="ecd33a7d-6f5b-03e6-8390-c9c4b0cb1e39" style={RISE_STYLE} class="blog-details-info-block">
+              <div class="blog-details-single-info-block">
+                <div class="blog-details-info-title">Author:</div>
+                <p class="blog-details-info-text">{authorName}</p>
+              </div>
+              <div class="blog-details-single-info-block">
+                <div class="blog-details-info-title">Published:</div>
+                <p class="blog-details-info-text"><time datetime={publishedDate.toISOString().slice(0, 10)}>{formatDate(publishedDate)}</time></p>
+              </div>
+              <div class="blog-details-single-info-block">
+                <div class="blog-details-info-title">Reading Time:</div>
+                <p class="blog-details-info-text">{readingTime}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-lighting-bg-block"><img src="/images/Breadcrumb-Hero-BG.svg" loading="lazy" alt="" class="hero-lighting-bg-image" /></div>
+  </section>
+  <section class="blog-details-section">
+    <div class="w-layout-blockcontainer container-default w-container">
+      <div class="blog-details-wrapper">
+        <div class="blog-details-content-block">
+          <div data-w-id="9fd40608-9819-71c6-a305-e2409f6539b1" style={RISE_STYLE} class="blog-details-text w-richtext">
+            <Content />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="blog-section">
+    <div class="section-gap">
+      <div class="w-layout-blockcontainer container-default w-container">
+        <div class="blog-content-wrapper">
+          <div class="section-heading-block">
+            <div class="section-title-block">
+              <div class="section-subtitle-block">
+                <div class="subtitle-pointer"></div>
+                <div class="section-subtitle-text">More blog</div>
+              </div>
+              <h2 class="section-title">Related <span class="title-highlight-text">blog</span></h2>
+            </div>
+          </div>
+          <div class="blog-content-block">
+            <BlogGrid posts={related} wId="1983fd89-4d31-253b-d192-f15b3a801cc6" decorative />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <CtaSection />
+</BaseLayout>

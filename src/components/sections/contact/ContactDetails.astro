@@ -1,0 +1,44 @@
+---
+import site from '@/config/site.json';
+---
+
+<section class="contact-details-section">
+  <div class="section-gap bottom large">
+    <div class="w-layout-blockcontainer container-default w-container">
+      <div class="contact-details-wrapper">
+        <div class="section-heading-block">
+          <div class="section-title-block max-w-609">
+            <div class="section-subtitle-block features">
+              <div class="subtitle-pointer"></div>
+              <div class="section-subtitle-text">Contact us</div>
+            </div>
+            <h2 class="section-title">Contact <span class="title-highlight-text">Details</span></h2>
+          </div>
+        </div>
+        <div class="contact-details-content-block"><img src="/images/Contact-info-BG-Overlay.svg" loading="lazy" alt="Contact Details Overlay" class="contact-details-overlay">
+          <div data-w-id="ee44d32c-fc90-8603-a8e0-2169583904cf" style="opacity:0;filter:blur(30px);-webkit-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="contact-info-block">
+            <div class="contact-info-icon-block"><img src="/images/Phone-Icon.svg" loading="lazy" alt="Contact Info Icon" class="contact-info-icon"></div>
+            <div class="contact-info-text-block">
+              <p class="contact-info-text">Phone number</p>
+              <a href={site.contact.phoneHref} class="contact-info-link hover">{site.contact.phone}</a>
+            </div>
+          </div>
+          <div data-w-id="e0ec9f4f-1131-e3d5-bd0a-2a5f6b1bcca4" style="opacity:0;filter:blur(30px);-webkit-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="contact-info-block">
+            <div class="contact-info-icon-block"><img src="/images/mail-icon.svg" loading="lazy" alt="Contact Info Icon" class="contact-info-icon"></div>
+            <div class="contact-info-text-block">
+              <p class="contact-info-text">Email address</p>
+              <a href={`mailto:${site.contact.email}`} class="contact-info-link hover">{site.contact.email}</a>
+            </div>
+          </div>
+          <div data-w-id="ba3381f8-3a9b-8518-044f-e52cb19cd854" style="opacity:0;filter:blur(30px);-webkit-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 60px, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="contact-info-block">
+            <div class="contact-info-icon-block"><img src="/images/location-icon.svg" loading="lazy" alt="Contact Info Icon" class="contact-info-icon"></div>
+            <div class="contact-info-text-block">
+              <p class="contact-info-text">Our location</p>
+              <div class="contact-info-link">{site.contact.location}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
