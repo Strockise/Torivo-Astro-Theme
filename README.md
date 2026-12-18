@@ -2,6 +2,9 @@
 
 Torivo is a SaaS / sales CRM marketing theme for [Astro](https://astro.build), with a blog managed in [Strapi](https://strapi.io).
 
+- **Live demo:** https://torivo-astro-theme.vercel.app
+- **Repository:** https://github.com/Strockise/Torivo-Astro-Theme
+
 - 8 page templates: Home One, Home Two, About, Pricing, Blog, Blog Post, Contact and 404
 - Blog Posts and Authors managed in Strapi 5 and loaded through Astro's Content Layer
 - Scroll, hover and load animations, sliders, pricing tabs, FAQ accordion and a responsive navigation

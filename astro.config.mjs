@@ -10,6 +10,8 @@ const vercelUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL || vercelUrl || 'https://example.com',
+  // Pages are served without a trailing slash (/about), so canonical and sitemap URLs match.
+  trailingSlash: 'never',
   // Always emit CSS as /_astro/*.css files instead of inlining it.
   build: { inlineStylesheets: 'never' },
   integrations: [sitemap({ filter: (page) => !/\/404\/?$/.test(page) })],
