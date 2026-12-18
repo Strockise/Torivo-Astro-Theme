@@ -1,1 +1,11 @@
+# Strapi backend is not part of the static site build
 strapi
+
+# Local-only files
+node_modules
+dist
+.astro
+.env
+.env.*
+!.env.example
+.vercel
